@@ -1,0 +1,1263 @@
+{
+  "datasets": [
+    {
+      "name": "dc4cfbef",
+      "displayName": "telco_customer_churn_status",
+      "queryLines": [
+        "SELECT * FROM demo.arjunxnair.telco_customer_churn_status"
+      ]
+    },
+    {
+      "name": "1140c96a",
+      "displayName": "telco_customer_churn_location",
+      "queryLines": [
+        "SELECT * FROM demo.arjunxnair.telco_customer_churn_location"
+      ]
+    },
+    {
+      "name": "b1d36a2b",
+      "displayName": "telco_customer_churn_population",
+      "queryLines": [
+        "SELECT * FROM demo.arjunxnair.telco_customer_churn_population"
+      ]
+    },
+    {
+      "name": "3ac9cf56",
+      "displayName": "telco_customer_churn_services",
+      "queryLines": [
+        "SELECT * FROM demo.arjunxnair.telco_customer_churn_services"
+      ]
+    },
+    {
+      "name": "329c2a17",
+      "displayName": "telco_customer_churn_demographics",
+      "queryLines": [
+        "SELECT * FROM demo.arjunxnair.telco_customer_churn_demographics"
+      ]
+    },
+    {
+      "name": "a5ca05fc",
+      "displayName": "telco_customer_churn",
+      "queryLines": [
+        "SELECT * FROM demo.arjunxnair.telco_customer_churn"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "count(distinct case when 'Churn Label' = 'Yesy' then CustomerID end)/\r\ncount(distinct CustomerID)\r\n"
+        }
+      ]
+    },
+    {
+      "name": "ad6943ae",
+      "displayName": "telco_churn_rate_by_contract",
+      "queryLines": [
+        "SELECT \r\n",
+        "contract,\r\n",
+        "count(distinct CustomerID) as total_customers,\r\n",
+        "count(distinct case when `Churn Label` = 'Yes' then CustomerID end) as churned_customers\r\n",
+        "FROM demo.arjunxnair.telco_customer_churn\r\n",
+        "group by contract"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "churned_customers/total_customers"
+        }
+      ]
+    },
+    {
+      "name": "7a7e7dbc",
+      "displayName": "telco_churn_rate_by_tenure",
+      "queryLines": [
+        "SELECT \r\n",
+        "case \r\n",
+        "when `Tenure Months`<=6 then '1. 0-6M'\r\n",
+        "when `Tenure Months`<=12 then '2. 6-12M'\r\n",
+        "when `Tenure Months`<=36 then '3. 12-36M'\r\n",
+        "when `Tenure Months`>36 then '4. 36M+'\r\n",
+        "end as customer_tenure,\r\n",
+        "count(distinct CustomerID) as total_customers,\r\n",
+        "count(distinct case when `Churn Label` = 'Yes' then CustomerID end) as churned_customers\r\n",
+        "FROM demo.arjunxnair.telco_customer_churn\r\n",
+        "group by \r\n",
+        "case \r\n",
+        "when `Tenure Months`<=6 then '1. 0-6M'\r\n",
+        "when `Tenure Months`<=12 then '2. 6-12M'\r\n",
+        "when `Tenure Months`<=36 then '3. 12-36M'\r\n",
+        "when `Tenure Months`>36 then '4. 36M+'\r\n",
+        "end"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "churned_customers/total_customers"
+        }
+      ]
+    },
+    {
+      "name": "c0e648af",
+      "displayName": "telco_churn_rate_by_mmc",
+      "queryLines": [
+        "SELECT \r\n",
+        "case \r\n",
+        "when `monthly charges`<=40 then '1. <=40'\r\n",
+        "when `monthly charges`<=80 then '2. 40-80'\r\n",
+        "when `monthly charges`<=120 then '3. 80-120'\r\n",
+        "else '4. >120'\r\n",
+        "end as monthly_charges,\r\n",
+        "count(distinct CustomerID) as total_customers,\r\n",
+        "count(distinct case when `Churn Label` = 'Yes' then CustomerID end) as churned_customers\r\n",
+        "FROM demo.arjunxnair.telco_customer_churn\r\n",
+        "group by \r\n",
+        "case \r\n",
+        "when `monthly charges`<=40 then '1. <=40'\r\n",
+        "when `monthly charges`<=80 then '2. 40-80'\r\n",
+        "when `monthly charges`<=120 then '3. 80-120'\r\n",
+        "else '4. >120'\r\n",
+        "end"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "churned_customers/total_customers"
+        }
+      ]
+    },
+    {
+      "name": "6b28e5ed",
+      "displayName": "telco_churn_rate_by_payment_method",
+      "queryLines": [
+        "SELECT \r\n",
+        "`Payment Method`,\r\n",
+        "count(distinct CustomerID) as total_customers,\r\n",
+        "count(distinct case when `Churn Label` = 'Yes' then CustomerID end) as churned_customers\r\n",
+        "FROM demo.arjunxnair.telco_customer_churn\r\n",
+        "group by `Payment Method`"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "churned_customers/total_customers"
+        }
+      ]
+    },
+    {
+      "name": "b6eaa3c6",
+      "displayName": "telco_churn_rate_by_vas",
+      "queryLines": [
+        "SELECT \r\n",
+        "case \r\n",
+        "when `Online Security` = 'Yes' and  `Online Backup` = 'Yes' and  `Device Protection` = 'Yes' and `Tech Support` = 'Yes'  then 'All VAS services' \r\n",
+        "when `Online Security` = 'Yes' or  `Online Backup` = 'Yes' or  `Device Protection` = 'Yes' or `Tech Support` = 'Yes'  then 'At least One VAS' \r\n",
+        "when `Online Security` = 'No' and  `Online Backup` = 'No' and  `Device Protection` = 'No' and `Tech Support` = 'No'  then 'No VAS services' \r\n",
+        "else 'Standalone Voice'\r\n",
+        "end as VAS,\r\n",
+        "count(distinct CustomerID) as total_customers,\r\n",
+        "count(distinct case when `Churn Label` = 'Yes' then CustomerID end) as churned_customers\r\n",
+        "FROM demo.arjunxnair.telco_customer_churn\r\n",
+        "group by \r\n",
+        "case \r\n",
+        "when `Online Security` = 'Yes' and  `Online Backup` = 'Yes' and  `Device Protection` = 'Yes' and `Tech Support` = 'Yes'  then 'All VAS services' \r\n",
+        "when `Online Security` = 'Yes' or  `Online Backup` = 'Yes' or  `Device Protection` = 'Yes' or `Tech Support` = 'Yes'  then 'At least One VAS' \r\n",
+        "when `Online Security` = 'No' and  `Online Backup` = 'No' and  `Device Protection` = 'No' and `Tech Support` = 'No'  then 'No VAS services' \r\n",
+        "else 'Standalone Voice'\r\n",
+        "end"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "churned_customers/total_customers"
+        }
+      ]
+    },
+    {
+      "name": "17fd8148",
+      "displayName": "telco_churn_rate_by_access_tech_type",
+      "queryLines": [
+        "SELECT \r\n",
+        "`Internet Service`, \r\n",
+        "count(distinct CustomerID) as total_customers,\r\n",
+        "count(distinct case when `Churn Label` = 'Yes' then CustomerID end) as churned_customers\r\n",
+        "FROM demo.arjunxnair.telco_customer_churn\r\n",
+        "group by `Internet Service`"
+      ],
+      "columns": [
+        {
+          "displayName": "churn_rate",
+          "description": "",
+          "expression": "churned_customers/total_customers"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "e7a6043b",
+      "displayName": "Summary",
+      "layout": [
+        {
+          "widget": {
+            "name": "9b45adec",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a5ca05fc",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Country",
+                      "expression": "`Country`"
+                    },
+                    {
+                      "name": "City",
+                      "expression": "`City`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 1,
+              "widgetType": "choropleth-map",
+              "encodings": {
+                "color": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "region": {
+                  "regionType": "mapbox-v4-admin",
+                  "admin0": {
+                    "fieldName": "Country",
+                    "type": "field",
+                    "geographicRole": "admin0-name"
+                  },
+                  "admin2": {
+                    "fieldName": "City",
+                    "type": "field",
+                    "geographicRole": "admin2-name"
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 2,
+            "height": 14
+          }
+        },
+        {
+          "widget": {
+            "name": "dbe32958",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "dc4cfbef",
+                  "fields": [
+                    {
+                      "name": "Satisfaction Score",
+                      "expression": "`Satisfaction Score`"
+                    },
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Churn Reason",
+                      "expression": "`Churn Reason`"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`Churn Reason` IS NOT NULL"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "Churn Reason",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Satisfaction Score",
+                  "format": {
+                    "type": "number-plain",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  },
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    }
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "frame": {
+                "showTitle": false
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 16,
+            "width": 2,
+            "height": 12
+          }
+        },
+        {
+          "widget": {
+            "name": "2d0102de",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ad6943ae",
+                  "fields": [
+                    {
+                      "name": "contract",
+                      "expression": "`contract`"
+                    },
+                    {
+                      "name": "sum(churn_rate)",
+                      "expression": "SUM(`churn_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(churn_rate)",
+                  "displayName": "churn_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "contract",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "contract",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    },
+                    "mappings": [
+                      {
+                        "value": "Month-to-month",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "description": "Month-to-month shorter contracts have a much higher churn rate"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 10,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "eb5cf15b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7a7e7dbc",
+                  "fields": [
+                    {
+                      "name": "customer_tenure",
+                      "expression": "`customer_tenure`"
+                    },
+                    {
+                      "name": "sum(churn_rate)",
+                      "expression": "SUM(`churn_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(churn_rate)",
+                  "displayName": "churn_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "customer_tenure",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "customer_tenure",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    },
+                    "mappings": [
+                      {
+                        "value": "1. 0-6M",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "4. 36M+",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "description": " Customers with shorter tenure (0–12 months) have a high churn rate, which drops significantly for long-term customers"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "9d2fb848",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c0e648af",
+                  "fields": [
+                    {
+                      "name": "monthly_charges",
+                      "expression": "`monthly_charges`"
+                    },
+                    {
+                      "name": "sum(churn_rate)",
+                      "expression": "SUM(`churn_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(churn_rate)",
+                  "displayName": "churn_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "monthly_charges",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "monthly_charges",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    },
+                    "mappings": [
+                      {
+                        "value": "Month-to-month",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "1. <=40",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "3. 80-120",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "description": "Customers paying higher MMC (minimum monthly charges) have higher churn rates than lower MMC"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 16,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "ab91d9a7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "6b28e5ed",
+                  "fields": [
+                    {
+                      "name": "Payment Method",
+                      "expression": "`Payment Method`"
+                    },
+                    {
+                      "name": "sum(churn_rate)",
+                      "expression": "SUM(`churn_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(churn_rate)",
+                  "displayName": "churn_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "Payment Method",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Payment Method",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    },
+                    "mappings": [
+                      {
+                        "value": "Month-to-month",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "1. <=40",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "3. 80-120",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "Credit card (automatic)",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "Bank transfer (automatic)",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 7
+                        }
+                      },
+                      {
+                        "value": "Electronic check",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "Mailed check",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 8
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "description": "Customers paying automated payment methods have lower churn rates"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 16,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "a00bdd3e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "b6eaa3c6",
+                  "fields": [
+                    {
+                      "name": "VAS",
+                      "expression": "`VAS`"
+                    },
+                    {
+                      "name": "sum(churn_rate)",
+                      "expression": "SUM(`churn_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(churn_rate)",
+                  "displayName": "churn_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "VAS",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "VAS",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    },
+                    "mappings": [
+                      {
+                        "value": "Month-to-month",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "1. <=40",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "3. 80-120",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "No VAS services",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "At least One VAS",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 8
+                        }
+                      },
+                      {
+                        "value": "Standalone Voice",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "description": "Absence of VAS (Value Added Services) like online security, device backup is strongly linked to higher churn rates"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 22,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "9be112f3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "17fd8148",
+                  "fields": [
+                    {
+                      "name": "Internet Service",
+                      "expression": "`Internet Service`"
+                    },
+                    {
+                      "name": "sum(churn_rate)",
+                      "expression": "SUM(`churn_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(churn_rate)",
+                  "displayName": "churn_rate",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "Internet Service",
+                  "displayName": "Tech Type",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Internet Service",
+                  "displayName": "Tech Type",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "natural-order-reversed"
+                    },
+                    "mappings": [
+                      {
+                        "value": "Month-to-month",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "1. <=40",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 3
+                        }
+                      },
+                      {
+                        "value": "3. 80-120",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "No VAS services",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "At least One VAS",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 8
+                        }
+                      },
+                      {
+                        "value": "Standalone Voice",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 1
+                        }
+                      },
+                      {
+                        "value": "Fiber optic",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 4
+                        }
+                      },
+                      {
+                        "value": "DSL",
+                        "color": {
+                          "themeColorType": "visualizationColors",
+                          "position": 2
+                        }
+                      }
+                    ]
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "showTitle": false,
+                "showDescription": true,
+                "description": "Absence of VAS (Value Added Services) like online security, device backup is strongly linked to higher churn rates"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 22,
+            "width": 2,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "2676d1ee",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a5ca05fc",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Gender",
+                      "expression": "`Gender`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": " "
+                },
+                "color": {
+                  "fieldName": "Gender",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 1,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "6932f99f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a5ca05fc",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Dependents",
+                      "expression": "`Dependents`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": " "
+                },
+                "color": {
+                  "fieldName": "Dependents",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 3,
+            "width": 1,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "e1c6c7f4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a5ca05fc",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Senior Citizen",
+                      "expression": "`Senior Citizen`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": " "
+                },
+                "color": {
+                  "fieldName": "Senior Citizen",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 1,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "3ba22066",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a5ca05fc",
+                  "fields": [
+                    {
+                      "name": "count(*)",
+                      "expression": "COUNT(`*`)"
+                    },
+                    {
+                      "name": "Partner",
+                      "expression": "`Partner`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "count(*)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": " "
+                },
+                "color": {
+                  "fieldName": "Partner",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 1,
+            "y": 3,
+            "width": 1,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "091f670a",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size: 14px;\">**Customer Demographics**</span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "light": "#A100FF",
+                "dark": "#A100FF"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "de4034fe",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size:14px\">**Customer Churn Drivers**</span>"
+              ]
+            },
+            "specExtensions": {
+              "widgetBackgroundColor": {
+                "light": "#A100FF",
+                "dark": "#A100FF"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 4,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "af33b5d0",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"text-align:right;display:block;\">[![](https://upload.wikimedia.org/wikipedia/commons/c/cd/Accenture.svg)](https://www.accenture.com/au-en)</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 5,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "a3518e57",
+            "multilineTextboxSpec": {
+              "lines": [
+                "<span style=\"font-size:36px;line-height:1.5;color:#A100FF;font-family:Tahoma\">***Teleco Customer Churn Data Product Conversational AI Demo***</span>"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 5,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "genieSpace": {
+      "isEnabled": true,
+      "overrideId": "01f0cc0106d91c219256c6959992cbf6",
+      "enablementMode": "ENABLED"
+    },
+    "applyModeEnabled": false
+  }
+}
